@@ -1,0 +1,121 @@
+{
+  "health": {
+    "status": "ok"
+  },
+  "product": {
+    "id": "rice-01",
+    "name": "Rice",
+    "quantity": 7,
+    "minimum_stock": 50,
+    "cost_paise": 10000,
+    "selling_price_paise": 13500,
+    "expiry_date": null
+  },
+  "snapshot": {
+    "products": [
+      {
+        "id": "rice-01",
+        "name": "Rice",
+        "quantity": 7,
+        "minimum_stock": 50,
+        "cost_paise": 10000,
+        "selling_price_paise": 13500,
+        "expiry_date": null
+      },
+      {
+        "id": "oil-01",
+        "name": "Cooking oil",
+        "quantity": 9,
+        "minimum_stock": 18,
+        "cost_paise": 8500,
+        "selling_price_paise": 11500,
+        "expiry_date": null
+      },
+      {
+        "id": "oats-01",
+        "name": "Oats",
+        "quantity": 24,
+        "minimum_stock": 8,
+        "cost_paise": 7000,
+        "selling_price_paise": 9500,
+        "expiry_date": null
+      }
+    ],
+    "sales_history": [
+      {
+        "product_id": "rice-01",
+        "date": "2026-12-10",
+        "quantity": 18
+      },
+      {
+        "product_id": "rice-01",
+        "date": "2026-12-11",
+        "quantity": 20
+      },
+      {
+        "product_id": "oil-01",
+        "date": "2026-12-11",
+        "quantity": 2
+      },
+      {
+        "product_id": "oats-01",
+        "date": "2026-12-11",
+        "quantity": 1
+      }
+    ],
+    "expenses_paise": 60000
+  },
+  "sale_request": {
+    "product_id": "rice-01",
+    "quantity": 2
+  },
+  "decision_request": {
+    "budget_paise": 500000,
+    "reserve_paise": 50000
+  },
+  "decision_response": {
+    "plan_id": "demo-plan-001",
+    "mode": "rule_based",
+    "budget_paise": 500000,
+    "reserve_paise": 50000,
+    "purchase_total_paise": 447000,
+    "cash_retained_paise": 53000,
+    "purchases": [
+      {
+        "product_id": "rice-01",
+        "quantity": 43,
+        "unit_cost_paise": 10000,
+        "total_paise": 430000,
+        "reason": "Low stock and high demand"
+      },
+      {
+        "product_id": "oil-01",
+        "quantity": 2,
+        "unit_cost_paise": 8500,
+        "total_paise": 17000,
+        "reason": "Below minimum stock, limited by available budget"
+      }
+    ],
+    "promotions": [],
+    "agent_trace": [
+      {
+        "agent": "inventory",
+        "finding": "Rice and cooking oil are below minimum stock."
+      },
+      {
+        "agent": "finance",
+        "finding": "The INR 500 cash reserve is preserved."
+      }
+    ],
+    "warnings": [
+      "Expiry dates are unknown for the sample products."
+    ],
+    "status": "pending"
+  },
+  "action_approve_response": {
+    "status": "approved"
+  },
+  "action_reject_response": {
+    "status": "rejected"
+  }
+}

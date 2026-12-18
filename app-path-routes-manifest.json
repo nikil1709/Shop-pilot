@@ -1,0 +1,16 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/agents/page": "/agents",
+  "/copilot/page": "/copilot",
+  "/decision-war-room/page": "/decision-war-room",
+  "/decision-lab/page": "/decision-lab",
+  "/dashboard/page": "/dashboard",
+  "/demand/page": "/demand",
+  "/finance/page": "/finance",
+  "/inventory/page": "/inventory",
+  "/marketing/page": "/marketing",
+  "/page": "/",
+  "/procurement/page": "/procurement",
+  "/reports/page": "/reports",
+  "/settings/page": "/settings"
+}

@@ -1,0 +1,6 @@
+accelerate>=1.2,<2
+datasets>=3.2,<5
+peft>=0.15,<0.19
+psutil>=6,<8
+torch>=2.6,<3
+transformers>=4.51,<5

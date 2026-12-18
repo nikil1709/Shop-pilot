@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --oa-olive-dark: #19251f;
+  --oa-olive-mid: #2c3b32;
+  --oa-ivory: #f4f1e9;
+  --oa-paper: #fffefa;
+  --oa-sage: #527464;
+  --oa-sage-hover: #3d5d4e;
+  --oa-copper: #b58b64;
+  --oa-ink: #222923;
+  --oa-muted: #68736b;
+  --oa-border: #d9d7cc;
+  --oa-success: #347a58;
+  --oa-warning: #a87835;
+  --oa-error: #b6504c;
+  --oa-info: #567c8b;
+  --oa-soft: #ebe7dc;
+  --oa-focus: #315848;
+  --oa-interaction: 150ms;
+  --oa-easing: cubic-bezier(.2, .75, .25, 1);
+}
+
+.dark {
+  --oa-ivory: #121a16;
+  --oa-paper: #19251f;
+  --oa-ink: #f4f1e9;
+  --oa-muted: #a6b2a9;
+  --oa-border: #2c3b32;
+  --oa-soft: #213028;
+  --oa-focus: #d3bb98;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--oa-ivory);
+    color: var(--oa-ink);
+    font-family:
+      var(--font-sans),
+      "Geist",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Noto Sans Tamil",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Olive Atelier Restrained Depth & Paper Separation */
+.atelier-surface {
+  background-color: var(--oa-paper);
+  border: 1px solid var(--oa-border);
+}
+
+.atelier-elevation {
+  box-shadow: 0 4px 16px rgba(25, 37, 31, 0.05);
+}
+
+.atelier-elevation-hover {
+  box-shadow: 0 10px 28px -8px rgba(25, 37, 31, 0.1);
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.war-room-3d {
+  transform: perspective(1400px) rotateX(1.2deg);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+.war-room-3d:hover {
+  transform: perspective(1400px) rotateX(0deg) translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .war-room-3d,
+  .war-room-3d:hover {
+    transform: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8c4b6;
+  border-radius: 9999px;
+}
+
+
+.polish-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--oa-paper);
+  color: var(--oa-ink);
+}
+.polish-skip:focus { transform: none; }
+:is(.cinematic-landing, .shop-workspace) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--oa-focus);
+  outline-offset: 3px;
+}
+.cinematic-landing { --oa-focus: #b17e48; color-scheme: light; }
+.cinematic-landing section[id] { scroll-margin-top: 68px; }
+.cinematic-hero h1 { text-wrap: balance; }
+.cinematic-canvas-fallback {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 84% 68%, #594a34 0%, transparent 44%),
+    radial-gradient(ellipse at 65% 40%, #456553 0%, #19251f 68%);
+}
+.polished-control {
+  transition: background-color var(--oa-interaction) var(--oa-easing),
+    color var(--oa-interaction) var(--oa-easing), transform var(--oa-interaction) var(--oa-easing);
+}
+.polished-control:active { transform: translateY(1px); }
+.original-workspace-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  border: 0;
+  width: min(16rem, 85vw);
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  background: var(--oa-olive-dark);
+  color: var(--oa-ivory);
+}
+.original-workspace-drawer::backdrop { background: #19251fa6; }
+body:has(.original-workspace-drawer[open]) { overflow: hidden; }
+.workspace-alert-popover { width: min(20rem, calc(100vw - 32px)); }
+.shop-workspace .recharts-responsive-container { min-width: 0; overflow: clip; }
+@media (max-width: 639px) {
+  .workspace-alert-anchor { position: static; }
+  .workspace-alert-popover { right: 16px; }
+}
+@media (pointer: coarse) {
+  .polished-control { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .polished-control:active { transform: none; }
+}
