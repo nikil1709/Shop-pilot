@@ -1,0 +1,23 @@
+services:
+  backend:
+    environment:
+      LOCAL_QWEN_REVIEWS: "true"
+      ADAPTION_MODEL: ${ADAPTION_MODEL:-stack/shoppilot-qwen-summary}
+    depends_on:
+      specialists:
+        condition: service_healthy
+  specialists:
+    build: ./specialists
+    environment:
+      ADAPTION_API_KEY: ${ADAPTION_API_KEY:?Set ADAPTION_API_KEY privately in .env}
+      HF_HOME: /cache/huggingface
+    volumes:
+      - specialist_cache:/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30m
+volumes:
+  specialist_cache:

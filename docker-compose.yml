@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-shoppilot}
+    ports:
+      - "5432:5432"
+    volumes:
+      - shoppilot_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-shoppilot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      PORT: ${PORT:-8000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://postgres:postgres@postgres:5432/shoppilot}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SUPABASE_JWT_AUDIENCE: ${SUPABASE_JWT_AUDIENCE:-authenticated}
+      AUTH_DEV_BYPASS: ${AUTH_DEV_BYPASS:-false}
+      WRITE_REQUESTS_PER_MINUTE: ${WRITE_REQUESTS_PER_MINUTE:-120}
+      ADAPTION_API_KEY: ${ADAPTION_API_KEY:-}
+      CUSTOMER_MODEL: ${CUSTOMER_MODEL:-}
+      FINANCE_MODEL: ${FINANCE_MODEL:-}
+      SPECIALIST_CHAT_URL: ${SPECIALIST_CHAT_URL:-}
+      SPECIALIST_API_KEY: ${SPECIALIST_API_KEY:-}
+      ADAPTION_MODEL: ${ADAPTION_MODEL:-qwen3.5-397b}
+      ADAPTION_TIMEOUT_SECONDS: ${ADAPTION_TIMEOUT_SECONDS:-20}
+      AGENT_TIMEOUT_SECONDS: ${AGENT_TIMEOUT_SECONDS:-15}
+      AGENT_MAX_RETRIES: ${AGENT_MAX_RETRIES:-2}
+      MARKETING_RETRIEVAL_TRAIN_JSONL: ${MARKETING_RETRIEVAL_TRAIN_JSONL:-}
+      MARKETING_MODEL_URL: ${MARKETING_MODEL_URL:-}
+      MARKETING_MODEL_NAME: ${MARKETING_MODEL_NAME:-}
+      MARKETING_MODEL_API_KEY: ${MARKETING_MODEL_API_KEY:-}
+      MARKETING_MODEL_LOCAL: ${MARKETING_MODEL_LOCAL:-0}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shoppilot_pgdata:

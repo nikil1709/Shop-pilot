@@ -1,0 +1,83 @@
+# Local secrets and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local
+.env.demo
+
+# Node dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python generated files
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and local databases
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Next.js generated files
+.next/
+node_modules/
+*.tsbuildinfo
+
+# Python generated files
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite3
+
+# Do not upload nested repository
+/ShopPilot-AI/
+
+# Blank Windows demo template only
+!/.env.demo.example
+/frontend/public/demo/

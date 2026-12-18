@@ -1,0 +1,61 @@
+name: shoppilot-demo
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shoppilot
+      POSTGRES_HOST_AUTH_METHOD: trust
+    networks: [database]
+    volumes:
+      - demo_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "shoppilot"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  backend:
+    build: ./backend
+    networks: [database, default]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres@postgres:5432/shoppilot
+      ENVIRONMENT: development
+      AUTH_DEV_BYPASS: "true"
+      ADAPTION_API_KEY: ${ADAPTION_API_KEY:-}
+      ADAPTION_MODEL: ${ADAPTION_MODEL:-stack/shoppilot-qwen-summary}
+      CUSTOMER_MODEL: ${CUSTOMER_MODEL:-}
+      FINANCE_MODEL: ${FINANCE_MODEL:-}
+      SPECIALIST_CHAT_URL: ${SPECIALIST_CHAT_URL:-}
+      SPECIALIST_API_KEY: ${SPECIALIST_API_KEY:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.demo
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      SHOPPILOT_TRAINED_REVIEWS: ${SHOPPILOT_TRAINED_REVIEWS:-false}
+      BACKEND_INTERNAL_URL: http://backend:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/copilot').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 45s
+      retries: 10
+networks:
+  database:
+    internal: true
+volumes:
+  demo_data:
